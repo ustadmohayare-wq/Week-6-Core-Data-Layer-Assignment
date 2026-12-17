@@ -1,0 +1,95 @@
+{
+  "info": {
+    "name": "Week 6 Core Data Layer API",
+    "_postman_id": "8a2f2d90-6b6f-4f7b-a8c4-week6core",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create User",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"amina@example.com\",\"displayName\":\"Amina W.\",\"role\":\"member\",\"profile\":{\"bio\":\"Bookkeeper\",\"location\":\"Kileleshwa\",\"skills\":[{\"name\":\"Bookkeeping\",\"verified\":false}]}}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "List Users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users"
+      }
+    },
+    {
+      "name": "Create Community",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Umoja Residents\",\"description\":\"A community for Umoja residents.\",\"type\":\"estate\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/communities"
+      }
+    },
+    {
+      "name": "List Communities",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/communities?page=1&limit=10"
+      }
+    },
+    {
+      "name": "Join Community",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"userId\":\"PASTE_USER_ID_HERE\",\"communityId\":\"PASTE_COMMUNITY_ID_HERE\",\"role\":\"member\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/memberships/join"
+      }
+    }
+  ]
+}
